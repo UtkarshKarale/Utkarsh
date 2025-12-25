@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        nav {
+            background: var(--bg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            display: none;
+            padding: 3rem 0;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--primary);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin: 0.5rem 0;
+        }
+
+        .card-meta {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 1rem;
+        }
+
+        .blog-post {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-post img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .blog-post pre {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .blog-post code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .back-btn {
+            margin-bottom: 2rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: var(--bg-secondary);
+        }
+
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">My Portfolio</div>
+            <ul>
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#projects" onclick="showSection('projects')">Projects</a></li>
+                <li><a href="#blog" onclick="showSection('blog')">Blog</a></li>
+                <li><a href="#learning" onclick="showSection('learning')">Learning</a></li>
+                <li><a href="#resources" onclick="showSection('resources')">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>Welcome to My Portfolio</h1>
+                <p>Developer | Designer | Creator</p>
+                <a href="#projects" onclick="showSection('projects')" class="btn">View My Work</a>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="grid" id="projects-grid">
+                <div class="card">
+                    <h3>Project One</h3>
+                    <p>A full-stack web application built with modern technologies.</p>
+                    <div class="card-meta">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Project Two</h3>
+                    <p>Mobile-first responsive design showcase.</p>
+                    <div class="card-meta">
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog">
+            <div id="blog-list">
+                <h2>Blog Posts</h2>
+                <div class="upload-area" id="blog-upload" onclick="document.getElementById('blog-file-input').click()">
+                    <p>📝 Click or drag MDX/Markdown files here to add blog posts</p>
+                    <input type="file" id="blog-file-input" accept=".md,.mdx" multiple style="display: none;">
+                </div>
+                <div class="grid" id="blog-grid"></div>
+            </div>
+            <div id="blog-post" style="display: none;">
+                <button class="btn back-btn" onclick="showBlogList()">← Back to Blog</button>
+                <div class="blog-post" id="blog-content"></div>
+            </div>
+        </section>
+
+        <!-- Learning Section -->
+        <section id="learning">
+            <h2>Learning Journey</h2>
+            <div class="upload-area" id="learning-upload" onclick="document.getElementById('learning-file-input').click()">
+                <p>📚 Click or drag MDX/Markdown files here to add learning notes</p>
+                <input type="file" id="learning-file-input" accept=".md,.mdx" multiple style="display: none;">
+            </div>
+            <div class="grid" id="learning-grid"></div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources">
+            <h2>Resources</h2>
+            <div class="upload-area" id="resources-upload" onclick="document.getElementById('resources-file-input').click()">
+                <p>🔗 Click or drag MDX/Markdown files here to add resources</p>
+                <input type="file" id="resources-file-input" accept=".md,.mdx" multiple style="display: none;">
+            </div>
+            <div id="resources-list"></div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            if (sectionId === 'blog') {
+                showBlogList();
+            }
+        }
+
+        // Storage
+        let blogPosts = [];
+        let learningPosts = [];
+        let resources = [];
+
+        // MDX/Markdown Parser
+        function parseMDX(content) {
+            return marked.parse(content);
+        }
+
+        function extractMetadata(content) {
+            const metaRegex = /^---\n([\s\S]*?)\n---/;
+            const match = content.match(metaRegex);
+            
+            if (match) {
+                const metaContent = match[1];
+                const meta = {};
+                metaContent.split('\n').forEach(line => {
+                    const [key, ...valueParts] = line.split(':');
+                    if (key && valueParts.length) {
+                        meta[key.trim()] = valueParts.join(':').trim().replace(/['"]/g, '');
+                    }
+                });
+                const contentWithoutMeta = content.replace(metaRegex, '').trim();
+                return { meta, content: contentWithoutMeta };
+            }
+            
+            return { meta: {}, content };
+        }
+
+        // File Upload Handlers
+        function setupFileUpload(inputId, uploadAreaId, handler) {
+            const input = document.getElementById(inputId);
+            const uploadArea = document.getElementById(uploadAreaId);
+
+            input.addEventListener('change', (e) => {
+                handleFiles(e.target.files, handler);
+            });
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                handleFiles(e.dataTransfer.files, handler);
+            });
+        }
+
+        function handleFiles(files, handler) {
+            Array.from(files).forEach(file => {
+                if (file.name.endsWith('.md') || file.name.endsWith('.mdx')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const content = e.target.result;
+                        handler(content, file.name);
+                    };
+                    reader.readAsText(file);
+                }
+            });
+        }
+
+        // Blog Functions
+        function addBlogPost(content, filename) {
+            const { meta, content: postContent } = extractMetadata(content);
+            const post = {
+                id: Date.now(),
+                title: meta.title || filename.replace(/\.(md|mdx)$/, ''),
+                date: meta.date || new Date().toLocaleDateString(),
+                excerpt: meta.excerpt || postContent.substring(0, 150) + '...',
+                content: postContent,
+                filename
+            };
+            blogPosts.unshift(post);
+            renderBlogList();
+        }
+
+        function renderBlogList() {
+            const grid = document.getElementById('blog-grid');
+            grid.innerHTML = blogPosts.map(post => `
+                <div class="card" onclick="showBlogPost(${post.id})">
+                    <h3>${post.title}</h3>
+                    <p>${post.excerpt}</p>
+                    <div class="card-meta">${post.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function showBlogPost(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (post) {
+                document.getElementById('blog-list').style.display = 'none';
+                document.getElementById('blog-post').style.display = 'block';
+                document.getElementById('blog-content').innerHTML = `
+                    <h1>${post.title}</h1>
+                    <div class="card-meta">${post.date}</div>
+                    <div style="margin-top: 2rem;">${parseMDX(post.content)}</div>
+                `;
+            }
+        }
+
+        function showBlogList() {
+            document.getElementById('blog-list').style.display = 'block';
+            document.getElementById('blog-post').style.display = 'none';
+        }
+
+        // Learning Functions
+        function addLearningPost(content, filename) {
+            const { meta, content: postContent } = extractMetadata(content);
+            const post = {
+                id: Date.now(),
+                title: meta.title || filename.replace(/\.(md|mdx)$/, ''),
+                category: meta.category || 'General',
+                content: postContent,
+                filename
+            };
+            learningPosts.unshift(post);
+            renderLearningList();
+        }
+
+        function renderLearningList() {
+            const grid = document.getElementById('learning-grid');
+            grid.innerHTML = learningPosts.map(post => `
+                <div class="card">
+                    <h3>${post.title}</h3>
+                    <div class="card-meta">
+                        <span class="tag">${post.category}</span>
+                    </div>
+                    <div style="margin-top: 1rem;">${parseMDX(post.content)}</div>
+                </div>
+            `).join('');
+        }
+
+        // Resources Functions
+        function addResource(content, filename) {
+            const { meta, content: resourceContent } = extractMetadata(content);
+            const resource = {
+                id: Date.now(),
+                title: meta.title || filename.replace(/\.(md|mdx)$/, ''),
+                url: meta.url || '#',
+                category: meta.category || 'General',
+                description: resourceContent,
+                filename
+            };
+            resources.unshift(resource);
+            renderResourcesList();
+        }
+
+        function renderResourcesList() {
+            const list = document.getElementById('resources-list');
+            list.innerHTML = resources.map(resource => `
+                <div class="resource-item">
+                    <div>
+                        <h3 style="margin: 0;">${resource.title}</h3>
+                        <p style="margin: 0.5rem 0;">${parseMDX(resource.description)}</p>
+                        <span class="tag">${resource.category}</span>
+                    </div>
+                    <a href="${resource.url}" target="_blank" class="btn">Visit</a>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        setupFileUpload('blog-file-input', 'blog-upload', addBlogPost);
+        setupFileUpload('learning-file-input', 'learning-upload', addLearningPost);
+        setupFileUpload('resources-file-input', 'resources-upload', addResource);
+
+        // Add some sample content
+        addBlogPost(`---
+title: Getting Started with Web Development
+date: ${new Date().toLocaleDateString()}
+excerpt: Learn the basics of modern web development
+---
+
+# Getting Started with Web Development
+
+Web development is an exciting field that combines creativity with technical skills.
+
+## Key Technologies
+
+- **HTML**: Structure
+- **CSS**: Styling
+- **JavaScript**: Interactivity
+
+Start your journey today!`, 'sample-blog.md');
+
+        addLearningPost(`---
+title: JavaScript ES6 Features
+category: JavaScript
+---
+
+## Arrow Functions
+Arrow functions provide a concise syntax for writing functions.
+
+\`\`\`javascript
+const add = (a, b) => a + b;
+\`\`\`
+
+## Template Literals
+Use backticks for string interpolation.`, 'javascript-es6.md');
+
+        addResource(`---
+title: MDN Web Docs
+url: https://developer.mozilla.org
+category: Documentation
+---
+
+Comprehensive resource for web technologies including HTML, CSS, and JavaScript.`, 'mdn.md');
+    </script>
+</body>
+</html>
